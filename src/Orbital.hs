@@ -24,7 +24,15 @@ data P = Px | Py | Pz
 data D = Dxy | Dyz | Dxz | Dx2y2 | Dz2
   deriving (Show, Eq, Read, Generic, NFData)
 
-data F = Fxxx | Fxxy | Fxxz | Fxyy | Fxyz | Fxzz | Fzzz
+-- ChimiaDAO correction: spherical harmonics (standard quantum chemistry basis)
+-- instead of cubic harmonics. See: https://en.wikipedia.org/wiki/Table_of_spherical_harmonics#Real_spherical_harmonics
+data F = Fz3      -- ml = 0:  f(z³)
+       | Fxz2     -- ml = ±1: f(xz²)
+       | Fyz2     -- ml = ±1: f(yz²)
+       | Fxyz     -- ml = ±1: f(xyz)
+       | Fzx2y2   -- ml = ±2: f(z(x²-y²))
+       | Fxx23y2  -- ml = ±3: f(x(x²-3y²))
+       | Fy3x2y2  -- ml = ±3: f(y(3x²-y²))
   deriving (Show, Eq, Read, Generic, NFData)
 
 -- A type to wrap one of the pure orbital types,
